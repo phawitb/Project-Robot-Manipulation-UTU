@@ -5,7 +5,7 @@
 import csv
 import numpy as np
 from forward_kinematics import forward_kinematics
-from inverse_kinematics import JOINT_LIMITS, solve_ik_tool, tool_axis
+from inverse_kinematics import JOINT_LIMITS, solve_ik, tool_axis
 import trajectory
 import shapes
 
@@ -72,7 +72,8 @@ class CartesianController:
             raise PlanningError(f"{np.round(target * 1000, 1)} mm is below z = {self.min_height * 1000:.0f} mm")
         if self.axis is not None:
             target = target - self.pen_length * self.axis   # gripper tip target
-        q, status, errors = solve_ik_tool(target, q_seed, axis=self.axis)
+        # wrist_roll is not used (it does not move the tool point or the tool axis)
+        q, status, errors = solve_ik(target, q_seed, axis=self.axis, use_roll=False)
         if status != "converged":
             raise PlanningError(f"IK failed for {np.round(np.array(p) * 1000, 1)} mm "
                                 f"({status}, error {errors[-1] * 1000:.1f} mm)")

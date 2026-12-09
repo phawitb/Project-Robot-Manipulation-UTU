@@ -19,8 +19,7 @@ For each task the controller:
 5. checks that each target was reached (measured FK position vs target), and logs the tracking and path errors.
 
 Extras: a web UI for the simulation and the real robot, tool pointing down while drawing (IK with an extra axis constraint, wrist roll frozen), a stroke font for text,
-smooth curves (circle, figure eight), a vertical "wall" plane, an interactive command line / keyboard interface,
-MP4 videos, a dry-run mode and a joint check mode for the real robot.
+smooth curves (circle, figure eight), a dry-run mode and a joint check mode for the real robot.
 
 ## Setup
 
@@ -51,15 +50,14 @@ pytest tests                       # same tests with pytest
 python simulation/mujoco_demo.py                         # square on the table
 python simulation/mujoco_demo.py --task circle
 python simulation/mujoco_demo.py --task text:UTU --size 40
-python simulation/mujoco_demo.py --task star --plane wall
 python simulation/mujoco_demo.py --task waypoints        # option B
-python simulation/mujoco_demo.py --task square --video results/figures/square.mp4
 python simulation/mujoco_demo.py --all                   # all tasks + results/data/sim_summary.csv
 mjpython simulation/mujoco_demo.py --viewer              # live 3D view (on macOS the viewer needs mjpython)
 ```
 
-Options: `--task`, `--plane table|wall`, `--size` (mm), `--center X Y Z` (mm), `--speed` (mm/s, default 30),
-`--free` (do not keep the tool pointing down), `--pen-length` (mm), `--viewer`, `--video FILE`, `--all`, `--no-plot`.
+Options: `--task`, `--size` (mm), `--center X Y Z` (mm), `--speed` (mm/s, default 30), `--pen-length` (mm),
+`--viewer`, `--all`, `--no-plot`. Shapes are drawn on the table with the tool pointing down; for `waypoints` the tool
+can point in any direction.
 
 `--size` means: side length for square and triangle, width for rectangle and figure8, **radius** for circle and star,
 letter height for `text:WORD`. Letters A–Z, digits 0–9, `-` and space are supported.
@@ -122,18 +120,8 @@ in the *History* card to watch the video next to the figure.
 Every card can be shown or hidden in the *Settings* menu, and moved by holding its title and dragging it.
 **STOP** (button, Space or Esc) holds the arm where it is. The server listens on 127.0.0.1 only.
 
-## Interactive control (terminal)
-
-```bash
-python interactive_control.py                       # simulation
-mjpython interactive_control.py --viewer            # simulation with 3D view (macOS)
-python interactive_control.py --robot real --port /dev/tty.usbmodemXXXX --id my_follower
-```
-
-Commands (mm, base frame): `where`, `goto X Y Z`, `jog DX DY DZ`, `joint X Y Z`, `draw SHAPE [SIZE]`,
-`keys [STEP]` (w/s, a/d, r/f jog x, y, z; q back), `home`, `down on|off`, `speed V`, `save NAME`, `help`, `quit`.
-Every move is planned first and refused if it is not reachable. With the tool pointing down the reachable workspace
-is roughly x = 90–300 mm at z ≤ 50 mm (wrist flex limit), so draw low.
+**Workspace.** Every move is planned first and refused if it is not reachable. With the tool pointing down the
+reachable workspace is roughly x = 90–300 mm at z ≤ 50 mm (wrist flex limit), so draw low.
 
 ## Results (simulation)
 
@@ -148,28 +136,26 @@ is roughly x = 90–300 mm at z ≤ 50 mm (wrist flex limit), so draw low.
 | text:UTU | 36.9 | 0.153 / 0.241 | 0.105 / 0.146 | 34.1 |
 | waypoints | 51.3 | 0.172 / 0.296 | 0.11 / 0.209 | 34.2 |
 
-Videos: `results/figures/sim_square.mp4`, `sim_text_UTU.mp4`, `sim_text_G5.mp4`, `sim_star_wall.mp4`.
-
 ## Files
 
 ```
 Phase3_TeamGroup5/
 ├── README.md, requirements.txt
-├── interactive_control.py     interactive command line / keyboard control (sim or real)
 ├── web_ui/                    web interface: server.py (HTTP + MuJoCo view), static/ (page)
 ├── src/
 │   ├── forward_kinematics.py  FK (Phase 1)
 │   ├── jacobian.py            geometric Jacobian (Phase 2)
 │   ├── inverse_kinematics.py  DLS IK (Phase 2) + IK with a tool axis constraint (Phase 3)
 │   ├── trajectory.py          quintic time scaling, lines, polylines, joint moves
-│   ├── shapes.py              shapes, stroke font, drawing planes, waypoints
+│   ├── shapes.py              shapes, stroke font, table plane, waypoints
 │   ├── robot_control.py       CartesianController: plan (IK + checks), execute, check reached, log
-│   ├── mujoco_arm.py          MuJoCo robot interface (+ pen trail)
+│   ├── mujoco_arm.py          MuJoCo robot interface
 │   ├── lerobot_arm.py         real SO-101 interface through LeRobot
+│   ├── offset_fit.py          joint offset fit from table touches (web UI)
 │   └── analysis.py            errors, figures, summary table
 ├── simulation/mujoco_demo.py  simulation demo
 ├── hardware/lerobot_demo.py   hardware demo (check, dry run, run)
 ├── tests/                     test_fk.py, test_ik.py, test_trajectory.py
 ├── assets/                    SO-101 MuJoCo model (so101_new_calib.xml, scene.xml, meshes)
-└── results/                   figures/ (png, mp4) and data/ (csv)
+└── results/                   figures/ (png), data/ (csv), history/ (web UI runs)
 ```

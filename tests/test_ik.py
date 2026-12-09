@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np
 import mujoco
 from forward_kinematics import forward_kinematics
-from inverse_kinematics import JOINT_LIMITS, TOLERANCE, AXIS_TOLERANCE, solve_ik, solve_ik_tool, tool_axis
+from inverse_kinematics import JOINT_LIMITS, TOLERANCE, AXIS_TOLERANCE, solve_ik, tool_axis
 from jacobian import jacobian
 from mujoco_arm import MujocoArm
 
@@ -73,7 +73,7 @@ def test_tool_axis_ik():
     down = np.array([0, 0, -1])
     for target_mm in DOWN_TARGETS:
         target = np.array(target_mm) / 1000
-        q, status, errors = solve_ik_tool(target, HOME, axis=down)
+        q, status, errors = solve_ik(target, HOME, axis=down, use_roll=False)
         T = forward_kinematics(q)
         angle = np.arccos(np.clip(tool_axis(T) @ down, -1, 1))
         print(f"down {target_mm}: {status}, error {errors[-1] * 1000:.4f} mm, axis {np.rad2deg(angle):.3f} deg")

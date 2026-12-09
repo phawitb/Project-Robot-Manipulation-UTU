@@ -125,13 +125,11 @@ def make_shape(name, size=None):
     return SHAPES[name]() if size is None else SHAPES[name](size)
 
 
-# Drawing planes in the base frame: origin, u (right) and v (up) directions.
+# Drawing plane in the base frame: origin, u (right) and v (up) directions.
 # normal = u x v points away from the paper (used for lifting the pen).
-# "table": horizontal, text can be read standing in front of the robot (camera side)
-# "wall":  vertical plane in front of the robot, read from behind the robot
+# The table plane is horizontal, text can be read standing in front of the robot.
 PLANES = {
     "table": {"origin": [0.20, 0.0, 0.05], "u": [0, 1, 0], "v": [-1, 0, 0]},
-    "wall": {"origin": [0.25, 0.0, 0.15], "u": [0, -1, 0], "v": [0, 0, 1]},
 }
 
 def plane_normal(plane):

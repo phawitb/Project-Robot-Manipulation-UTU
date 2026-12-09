@@ -39,12 +39,10 @@ def parse_args():
     ap.add_argument("--id", default="so101_follower", help="LeRobot calibration id of the arm")
     ap.add_argument("--task", default="square",
                     help="square, rectangle, triangle, circle, star, figure8, text:WORD or waypoints")
-    ap.add_argument("--plane", default="table", choices=list(shapes.PLANES))
     ap.add_argument("--size", type=float, default=None, help="shape size in mm")
     ap.add_argument("--center", type=float, nargs=3, default=None, metavar=("X", "Y", "Z"),
                     help="centre of the drawing in mm (base frame)")
     ap.add_argument("--speed", type=float, default=20, help="peak tool speed in mm/s")
-    ap.add_argument("--free", action="store_true", help="do not keep the tool pointing down")
     ap.add_argument("--pen-length", type=float, default=0, help="pen sticking out of the gripper (mm)")
     ap.add_argument("--gripper", type=float, default=None, help="gripper command 0..100 (default: keep)")
     ap.add_argument("--max-step", type=float, default=5, help="LeRobot max_relative_target in deg")
@@ -55,16 +53,18 @@ def parse_args():
     return ap.parse_args()
 
 
+# make_controller : tool pointing down for drawing, free orientation for the waypoints
 def make_controller(arm, args, task):
-    use_axis = not args.free and args.plane == "table" and task != "waypoints"
-    return CartesianController(arm, max_speed=args.speed / 1000,
-                               axis=DOWN if use_axis else None,
-                               pen_length=args.pen_length / 1000 if use_axis else 0.0,
+    if task == "waypoints":
+        return CartesianController(arm, max_speed=args.speed / 1000,
+                                   reach_tolerance=HW_REACH_TOLERANCE)
+    return CartesianController(arm, max_speed=args.speed / 1000, axis=DOWN,
+                               pen_length=args.pen_length / 1000,
                                reach_tolerance=HW_REACH_TOLERANCE)
 
 
 def drawing_plane(args):
-    plane = dict(shapes.PLANES[args.plane])
+    plane = dict(shapes.PLANES["table"])
     if args.center is not None:
         plane["origin"] = np.array(args.center) / 1000
     return plane
