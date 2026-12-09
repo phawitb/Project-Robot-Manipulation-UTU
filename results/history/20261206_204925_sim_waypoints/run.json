@@ -1,0 +1,22 @@
+{
+  "task": "waypoints",
+  "time_s": 51.3,
+  "track_rms_mm": 0.172,
+  "track_max_mm": 0.296,
+  "path_rms_mm": 0.11,
+  "path_max_mm": 0.209,
+  "max_joint_speed_deg_s": 34.2,
+  "run": "20261206_204925_sim_waypoints",
+  "mode": "sim",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "20:50:28",
+  "figure": "/results/history/20261206_204925_sim_waypoints/figure.png",
+  "csv": "/results/history/20261206_204925_sim_waypoints/log.csv",
+  "video": null,
+  "settings": {
+    "pen_mm": null,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

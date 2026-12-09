@@ -1,0 +1,22 @@
+{
+  "task": "sketch",
+  "time_s": 67.6,
+  "track_rms_mm": 1.973,
+  "track_max_mm": 5.25,
+  "path_rms_mm": 1.266,
+  "path_max_mm": 4.261,
+  "max_joint_speed_deg_s": 39.6,
+  "run": "20261206_210617_real_sketch",
+  "mode": "real",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "21:07:26",
+  "figure": "/results/history/20261206_210617_real_sketch/figure.png",
+  "csv": "/results/history/20261206_210617_real_sketch/log.csv",
+  "video": "/results/history/20261206_210617_real_sketch/video.webm",
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 31.0
+  }
+}

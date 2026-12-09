@@ -1,0 +1,22 @@
+{
+  "task": "triangle",
+  "time_s": 21.6,
+  "track_rms_mm": 0.182,
+  "track_max_mm": 0.273,
+  "path_rms_mm": 0.118,
+  "path_max_mm": 0.168,
+  "max_joint_speed_deg_s": 34.4,
+  "run": "20261206_203526_sim_triangle",
+  "mode": "sim",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "20:35:52",
+  "figure": "/results/history/20261206_203526_sim_triangle/figure.png",
+  "csv": "/results/history/20261206_203526_sim_triangle/log.csv",
+  "video": null,
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "circle",
+  "time_s": 4.2,
+  "track_rms_mm": 0.111,
+  "track_max_mm": 0.116,
+  "path_rms_mm": 0.099,
+  "path_max_mm": 0.099,
+  "max_joint_speed_deg_s": 34.3,
+  "run": "20261206_203913_sim_circle",
+  "mode": "sim",
+  "status": "stopped",
+  "date": "2026-12-06",
+  "time": "20:39:18",
+  "figure": "/results/history/20261206_203913_sim_circle/figure.png",
+  "csv": "/results/history/20261206_203913_sim_circle/log.csv",
+  "video": null,
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

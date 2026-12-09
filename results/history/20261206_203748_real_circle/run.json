@@ -1,0 +1,22 @@
+{
+  "task": "circle",
+  "time_s": 23.0,
+  "track_rms_mm": 2.377,
+  "track_max_mm": 7.787,
+  "path_rms_mm": 1.923,
+  "path_max_mm": 7.399,
+  "max_joint_speed_deg_s": 44.0,
+  "run": "20261206_203748_real_circle",
+  "mode": "real",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "20:38:12",
+  "figure": "/results/history/20261206_203748_real_circle/figure.png",
+  "csv": "/results/history/20261206_203748_real_circle/log.csv",
+  "video": "/results/history/20261206_203748_real_circle/video.webm",
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

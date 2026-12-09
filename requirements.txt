@@ -1,0 +1,7 @@
+numpy>=1.26
+matplotlib>=3.8
+mujoco>=3.1
+imageio[ffmpeg]>=2.31
+pytest>=8
+# real robot only (install from the LeRobot repo, see README):
+# lerobot[feetech]>=0.4

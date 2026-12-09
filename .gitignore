@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# not part of the submission
+video/
+results/history/*/video.*
+Phase3_Report_Draft.ipynb

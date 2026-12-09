@@ -1,0 +1,22 @@
+{
+  "task": "rectangle",
+  "time_s": 28.9,
+  "track_rms_mm": 0.182,
+  "track_max_mm": 0.288,
+  "path_rms_mm": 0.129,
+  "path_max_mm": 0.18,
+  "max_joint_speed_deg_s": 34.4,
+  "run": "20261206_202403_sim_rectangle",
+  "mode": "sim",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "20:24:38",
+  "figure": "/results/history/20261206_202403_sim_rectangle/figure.png",
+  "csv": "/results/history/20261206_202403_sim_rectangle/log.csv",
+  "video": null,
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

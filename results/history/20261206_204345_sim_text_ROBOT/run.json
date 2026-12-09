@@ -1,0 +1,22 @@
+{
+  "task": "text:ROBOT",
+  "time_s": 76.7,
+  "track_rms_mm": 0.177,
+  "track_max_mm": 0.293,
+  "path_rms_mm": 0.12,
+  "path_max_mm": 0.174,
+  "max_joint_speed_deg_s": 34.4,
+  "run": "20261206_204345_sim_text_ROBOT",
+  "mode": "sim",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "20:45:18",
+  "figure": "/results/history/20261206_204345_sim_text_ROBOT/figure.png",
+  "csv": "/results/history/20261206_204345_sim_text_ROBOT/log.csv",
+  "video": null,
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

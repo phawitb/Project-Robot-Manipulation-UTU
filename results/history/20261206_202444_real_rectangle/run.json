@@ -1,0 +1,22 @@
+{
+  "task": "rectangle",
+  "time_s": 29.1,
+  "track_rms_mm": 1.266,
+  "track_max_mm": 4.432,
+  "path_rms_mm": 1.037,
+  "path_max_mm": 4.432,
+  "max_joint_speed_deg_s": 39.6,
+  "run": "20261206_202444_real_rectangle",
+  "mode": "real",
+  "status": "done",
+  "date": "2026-12-06",
+  "time": "20:25:14",
+  "figure": "/results/history/20261206_202444_real_rectangle/figure.png",
+  "csv": "/results/history/20261206_202444_real_rectangle/log.csv",
+  "video": "/results/history/20261206_202444_real_rectangle/video.webm",
+  "settings": {
+    "pen_mm": 12.0,
+    "lift_mm": 20.0,
+    "speed_mm_s": 30.0
+  }
+}

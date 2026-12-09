@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-101 Control</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">SO</div>
+    <div>
+      <div class="title">DTEK2101 · Group 5 · Phase 3</div>
+    </div>
+  </div>
+  <div class="status">
+    <span id="modeBadge" class="badge off">NOT CONNECTED</span>
+    <span id="jobText" class="jobtext">idle</span>
+  </div>
+  <div class="cardmenu">
+    <button id="cardsBtn" class="small">Settings ▾</button>
+    <div id="cardsMenu" class="menu hidden">
+      <div id="cardsList"></div>
+      <p class="hint">Hold a card title to move the card.</p>
+      <button id="cardsReset" class="small">Reset layout</button>
+    </div>
+  </div>
+  <button id="stopBtn" class="stop" title="Space or Esc">STOP</button>
+</header>
+
+<main class="layout">
+  <section class="col left">
+    <div class="colsizer" data-side="left" title="drag to change the width, double-click to reset"></div>
+    <div class="card" data-card="robot">
+      <h2>Robot</h2>
+      <label>Serial port
+        <div class="row">
+          <select id="port"></select>
+          <button id="refreshPorts" class="icon" title="refresh ports">↻</button>
+        </div>
+      </label>
+      <label>Calibration id <select id="robotId"></select></label>
+      <div class="row gap">
+        <button id="connectBtn" class="primary grow">Connect</button>
+        <button id="disconnectBtn" class="grow" disabled>Disconnect</button>
+      </div>
+      <div id="robotTools" class="hidden">
+        <div class="row gap">
+          <button id="torqueBtn" class="grow warn">Torque off</button>
+          <button id="restBtn" class="grow">Go to rest</button>
+        </div>
+        <details class="touch">
+          <summary>Table touch (fix joint offsets)</summary>
+          <p class="hint">Torque off, then touch the table with the tip of the fixed jaw and press <b>Add touch</b>.
+            Do 8–12 touches at different places and gripper tilts, then <b>Fit</b>.</p>
+          <div class="row gap">
+            <button id="touchAdd" class="grow primary">Add touch (<span id="touchN">0</span>)</button>
+            <button id="touchFit" class="grow">Fit offsets</button>
+          </div>
+          <div class="row gap">
+            <button id="touchClear" class="grow small">Clear touches</button>
+            <button id="panZero" class="grow small" title="the arm points straight forward now">Pan forward = 0°</button>
+          </div>
+          <p class="hint mono" id="offsetText">offsets: —</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="card" data-card="task">
+      <h2>Task</h2>
+      <div class="tasks" id="tasks">
+        <button data-task="square" class="on"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></svg>Square</button>
+        <button data-task="rectangle"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10"/></svg>Rectangle</button>
+        <button data-task="triangle"><svg viewBox="0 0 24 24"><path d="M12 4 L20 19 L4 19 Z"/></svg>Triangle</button>
+        <button data-task="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Circle</button>
+        <button data-task="star"><svg viewBox="0 0 24 24"><path d="M12 3 L17.3 19.3 L3.4 9.2 L20.6 9.2 L6.7 19.3 Z"/></svg>Star</button>
+        <button data-task="figure8"><svg viewBox="0 0 24 24"><path d="M12 12 C15 7 21 7 21 12 C21 17 15 17 12 12 C9 7 3 7 3 12 C3 17 9 17 12 12Z"/></svg>Figure 8</button>
+        <button data-task="text"><svg viewBox="0 0 24 24"><path d="M5 19 L12 5 L19 19 M8 13 L16 13"/></svg>Text</button>
+        <button data-task="sketch"><svg viewBox="0 0 24 24"><path d="M3 17 C6 9 9 9 10 13 C11 17 14 18 16 12 C17 9 19 7 21 6"/></svg>Sketch</button>
+      </div>
+      <label id="wordField" class="hidden">Word (A–Z, 0–9, -, space)
+        <input id="word" value="G5" maxlength="12" autocomplete="off">
+      </label>
+      <div id="drawFields" class="grid2">
+        <label title="how far the pen sticks out beyond the tip of the fixed jaw, the pen tip draws on the table">Pen past jaw (mm) <input id="penLength" type="number" value="12" min="0" max="100"></label>
+        <label title="how high the pen goes up between strokes">Pen lift (mm) <input id="lift" type="number" value="20" min="2" max="80" step="1"></label>
+      </div>
+      <label><span>Peak speed <b id="speedVal">31</b> mm/s</span>
+        <input id="speed" type="range" min="5" max="50" step="1" value="31">
+      </label>
+      <div id="planInfo" class="planinfo"></div>
+      <div class="row gap">
+        <button id="simBtn" class="grow" title="run the task in MuJoCo, the robot does not move">1. Simulate</button>
+        <button id="runBtn" class="primary grow" disabled>2. Run on robot</button>
+      </div>
+    </div>
+
+    <div class="card" data-card="manual">
+      <h2>Manual control</h2>
+      <div class="jog">
+        <div class="pad">
+          <span></span><button data-jog="x+" title="W">+X</button><span></span>
+          <button data-jog="y+" title="A">+Y</button><button id="homeBtn" class="home" title="H">HOME</button><button data-jog="y-" title="D">−Y</button>
+          <span></span><button data-jog="x-" title="S">−X</button><span></span>
+        </div>
+        <div class="zpad">
+          <button data-jog="z+" title="R">+Z</button>
+          <button data-jog="z-" title="F">−Z</button>
+        </div>
+      </div>
+      <label>Step
+        <div class="seg small" id="stepSeg">
+          <button data-step="1">1</button><button data-step="5" class="on">5</button><button data-step="10">10</button><button data-step="20">20 mm</button>
+        </div>
+      </label>
+      <label>Go to X Y Z (mm)
+        <div class="grid3"><input id="gx" type="number" value="200"><input id="gy" type="number" value="0"><input id="gz" type="number" value="60"></div>
+      </label>
+      <div class="row gap">
+        <button id="gotoLine" class="grow">Straight line</button>
+        <button id="gotoJoint" class="grow">Joint move</button>
+      </div>
+      <label class="check"><input id="downToggle" type="checkbox"> Keep tool down</label>
+      <p class="hint">Keys: W/S ±X, A/D ±Y, R/F ±Z, H home, Space/Esc stop.</p>
+    </div>
+  </section>
+
+  <section class="col mid">
+    <div class="card view" data-card="view3d">
+      <div class="viewhead">
+        <h2>3D view <small id="viewNote">MuJoCo</small></h2>
+        <div class="seg small" id="camSeg">
+          <button data-cam="iso" class="on">Iso</button><button data-cam="front">Front</button><button data-cam="side">Side</button><button data-cam="top">Top</button>
+        </div>
+      </div>
+      <div class="frame">
+        <img id="frame" alt="3D view of the robot" draggable="false">
+        <div class="legend"><span class="lg green"></span>planned <span class="lg red"></span>drawn</div>
+        <div class="readout" id="toolReadout">—</div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="segline"><span id="segmentText">—</span><span id="progressText"></span></div>
+    </div>
+    <div class="card view" data-card="camera">
+      <div class="viewhead">
+        <h2>Camera <span id="recBadge" class="rec hidden">● REC</span></h2>
+        <div class="row gap">
+          <label class="check" title="record the camera while the robot runs a task"><input id="recordRuns" type="checkbox" checked> Record runs</label>
+          <select id="camDevice" class="hidden"></select>
+          <button id="camBtn" class="small">Start camera</button>
+        </div>
+      </div>
+      <div class="frame camera hidden" id="camFrame">
+        <video id="camVideo" autoplay playsinline muted></video>
+      </div>
+      <p class="hint" id="camHint">Robot runs are recorded and saved in results/history/.</p>
+    </div>
+    <div class="card view" data-card="plane">
+      <div class="viewhead">
+        <h2>Drawing <small id="planeNote">top view</small></h2>
+        <span class="row gap">
+          <span id="sketchTools" class="row gap hidden">
+            <button id="sketchUndo" class="small">Undo line</button>
+            <button id="sketchClear" class="small">Clear sketch</button>
+          </span>
+          <button id="clearTrail" class="small">Clear drawing</button>
+        </span>
+      </div>
+      <canvas id="plane2d" width="900" height="560"></canvas>
+    </div>
+  </section>
+
+  <section class="col right">
+    <div class="colsizer" data-side="right" title="drag to change the width, double-click to reset"></div>
+    <div class="card" data-card="joints">
+      <h2>Joints</h2>
+      <div id="joints" class="joints"></div>
+    </div>
+    <div class="card" data-card="log">
+      <h2>Log</h2>
+      <div id="log" class="log"></div>
+    </div>
+    <div class="card" data-card="history">
+      <h2>History <small id="historyN"></small></h2>
+      <select id="historyFilter">
+        <option value="all">all runs</option><option value="real">robot</option><option value="sim">simulation</option>
+        <option value="video">with video</option>
+      </select>
+      <div class="tablewrap history">
+        <table id="results">
+          <thead><tr><th>when</th><th>task</th><th>time s</th><th>rms</th><th>max</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Path errors in mm. Click a run to see its video and figure.</p>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+<dialog id="runDialog" class="rundialog">
+  <div class="viewhead">
+    <h2 id="runTitle">run</h2>
+    <button id="runClose" class="small">Close</button>
+  </div>
+  <video id="runVideo" controls playsinline class="hidden"></video>
+  <img id="runFigure" alt="figure of the run">
+  <p class="hint mono" id="runInfo"></p>
+  <div class="row gap">
+    <a id="runCsv" class="small" target="_blank">CSV log</a>
+    <a id="runVideoLink" class="small" target="_blank" download>download video</a>
+    <button id="runDelete" class="small stopbtn">Delete run</button>
+  </div>
+</dialog>
+<dialog id="askDialog" class="askdialog">
+  <p id="askText"></p>
+  <div class="row gap">
+    <button id="askCancel" class="grow">Cancel</button>
+    <button id="askOk" class="primary grow">OK</button>
+  </div>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>
