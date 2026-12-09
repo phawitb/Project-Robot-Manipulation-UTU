@@ -3,6 +3,7 @@
 - **Team:** Group 5
 - **Members:** Lassi Ahlstrand, Phawit Boonrat, Arvi Lehtonen
 - **Course:** DTEK2101 Introduction to Robotic Manipulation
+- **Demo video:** [youtube.com/watch?v=o83ardCkDY0](https://www.youtube.com/watch?v=o83ardCkDY0) (real SO-101 running all tasks)
 
 A Cartesian controller for the SO-101 arm, built on our own FK (Phase 1), Jacobian and IK (Phase 2).
 The robot draws shapes and letters on a plane (Option A) and also follows a 3D waypoint sequence P1 → … → PN (Option B).
